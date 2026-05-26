@@ -2,7 +2,7 @@ import os
 from datetime import datetime
 
 def creer_dossier():
-    # Chemin vers tes téléchargements
+    
     base_path = os.path.expanduser("~/storage/downloads/Accueil_Iran")
     
     print("--- Gestion de l'accueil des familles ---")
@@ -11,20 +11,20 @@ def creer_dossier():
         print("Opération annulée.")
         return
 
-    # Nouvelles questions pour la fiche récapitulative
+    
     date_arrivee = input("Date d'arrivée (ex: 15/04/2026) : ").strip()
     nb_personnes = input("Nombre de personnes : ").strip()
     notes = input("Notes particulières (optionnel) : ").strip()
 
-    # Création de l'arborescence
+    
     chemin_famille = os.path.join(base_path, nom)
     
     try:
-        # Création des dossiers
+        
         for dossier in ["Passeports", "Visas", "Autres_Documents"]:
             os.makedirs(os.path.join(chemin_famille, dossier), exist_ok=True)
         
-        # Création de la fiche récapitulative (Fiche_Suivi.txt)
+        
         fiche_path = os.path.join(chemin_famille, f"Fiche_Suivi_{nom}.txt")
         with open(fiche_path, "w", encoding="utf-8") as f:
             f.write(f"RECAPITULATIF ACCUEIL FAMILLE : {nom}\n")
